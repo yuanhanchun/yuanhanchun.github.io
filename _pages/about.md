@@ -20,6 +20,8 @@ I work in theoretical computer science, with a focus on parameterized algorithms
 
 [View publications]({{ '/publications/' | relative_url }}){: .btn}
 
+{% include preprint-list.html heading="Recent Preprints" limit=3 %}
+
 ## Contact
 
 If you have a problem related to my research or would like to discuss a collaboration, you can reach me at [{{ site.author.email }}](mailto:{{ site.author.email }}).
