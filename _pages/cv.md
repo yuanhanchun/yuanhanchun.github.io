@@ -45,3 +45,5 @@ redirect_from:
 {% for record in site.data.conference_papers %}
   {% include publication-list-item.html article=record %}
 {% endfor %}
+
+{% include preprint-list.html %}
