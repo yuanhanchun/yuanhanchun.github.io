@@ -1,0 +1,16 @@
+{% if site.data.preprints.size > 0 %}
+  {% assign preprint_limit = include.limit | default: site.data.preprints.size %}
+  <h2>{{ include.heading | default: "Preprints" | escape }}</h2>
+  {% assign sorted_preprints = site.data.preprints | sort: "date" | reverse %}
+  {% for preprint in sorted_preprints limit:preprint_limit %}
+  <article class="archive__item">
+    <h3 class="archive__item-title">
+      <a href="https://arxiv.org/abs/{{ preprint.arxiv | escape }}">{{ preprint.title | escape }}</a>
+    </h3>
+    <p>
+      {{ preprint.authors | join: ", " | escape }}<br>
+      <cite>arXiv preprint</cite>, arXiv:{{ preprint.arxiv | escape }} ({{ preprint.year }}).
+    </p>
+  </article>
+  {% endfor %}
+{% endif %}
